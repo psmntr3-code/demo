@@ -35,8 +35,10 @@ PANDUAN OPERATOR PANGGUNG
    Jika memakai lokasi file, sertakan folder foto ketika memindahkan HTML.
 7. Persiapkan layar sebelum ibadah. Panel ditampilkan pada layar yang sama;
    sembunyikan dengan H saat performance. Ini bukan panel terpisah di layar laptop.
-8. Judul, slogan, dan ayat tampil di atas salib dengan warna kontras.
-   Salib diperkecil 14% untuk memberi ruang teks dan menghindari panel operator.
+8. Judul dan slogan tampil di atas salib dengan warna kontras.
+   Saat pertama lengkap, salib tetap besar dan ayat belum tampil.
+   Ayat baru muncul saat salib utuh penutup menyala. Salib penutup 14% lebih kecil
+   untuk memberi ruang ayat, dengan posisi tetap aman di atas panel operator.
    Salib terdiri dari 13 keping vertikal dan 4 keping pada kedua lengan.
    Sekolah Minggu berada paling bawah, Jemaat paling atas.
    Keping SVG memiliki tonjolan dan lekukan yang saling mengunci.
@@ -74,7 +76,7 @@ PANDUAN OPERATOR PANGGUNG
 body{--available-height:calc(100dvh - var(--panel-height))}body.controls-hidden{--available-height:100dvh}
 #viewport{height:var(--available-height);width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#4b7b65 0%,#2d6151 42%,#1d4a41 100%)}
 #christmas-background{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#stage:before{content:'';position:absolute;left:365px;top:225px;width:870px;height:650px;background:radial-gradient(ellipse,#fff9cd80 0%,#ffe7a82b 40%,transparent 70%);opacity:0;transition:opacity 1.8s;pointer-events:none}
+#stage:before{content:'';position:absolute;left:365px;top:170px;width:870px;height:710px;background:radial-gradient(ellipse,#fff9cd80 0%,#ffe7a82b 40%,transparent 70%);opacity:0;transition:opacity 1.8s;pointer-events:none}
 #stage.lit:before{opacity:1}
 #stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;isolation:isolate}
 .eyebrow{position:absolute;top:48px;left:0;width:100%;text-align:center;color:#fff4b0;font-weight:900;font-size:58px;letter-spacing:2px;text-shadow:0 3px 6px #072b24}
@@ -94,8 +96,11 @@ body{--available-height:calc(100dvh - var(--panel-height))}body.controls-hidden{
 #cross.complete .sheen{opacity:.8}
 #cross.complete{filter:drop-shadow(0 0 12px #fffbd8) drop-shadow(0 0 30px #ffe098);animation:cross-pulse 3s 1.8s ease-in-out infinite}
 #message{position:absolute;top:18px;left:90px;width:1420px;padding:16px 24px 18px;text-align:center;opacity:0;transform:translateY(12px);transition:opacity 1.2s,transform 1.2s;pointer-events:none;z-index:12;background:linear-gradient(90deg,transparent,#092f27ed 15%,#092f27ed 85%,transparent);border-radius:18px}
-#message.show{opacity:1;transform:translateY(0)}#message h1{margin:0;font-size:68px;line-height:1.1;letter-spacing:2px;color:#fff4b0;text-shadow:0 3px 6px #001c16,0 0 18px #0008;font-weight:900}#message p{line-height:1.15;margin:10px 0 0;font-weight:700;text-shadow:0 2px 4px #001c16}#message .mission{font-size:38px;letter-spacing:.5px;color:#fff}#message .verse{font-size:32px;letter-spacing:.5px;color:#ffe391}
-#stage.lit .eyebrow,#stage.lit .intro{position:absolute;top:126px;left:0;width:100%;text-align:center;font-size:36px;font-weight:700;letter-spacing:.5px;color:#fff;text-shadow:0 3px 6px #072b24}
+#message.show{opacity:1;transform:translateY(0)}#message h1{margin:0;font-size:68px;line-height:1.1;letter-spacing:2px;color:#fff4b0;text-shadow:0 3px 6px #001c16,0 0 18px #0008;font-weight:900}#message p{line-height:1.15;margin:10px 0 0;font-weight:700;text-shadow:0 2px 4px #001c16}#message .mission{font-size:38px;letter-spacing:.5px;color:#fff}#message .verse{display:none;font-size:32px;letter-spacing:.5px;color:#ffe391}
+#stage.lit .eyebrow,#stage.lit .intro{visibility:hidden}
+#stage.finale #message .verse{display:block;animation:verse-reveal 1.2s ease both}
+@keyframes verse-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#stage.finale #message .verse{animation:none}}
 #effects{position:absolute;inset:0;pointer-events:none;z-index:8}.spark{position:absolute;width:8px;height:8px;background:var(--color);border-radius:50%;box-shadow:0 0 14px var(--color);animation:spark-out .85s ease-out forwards}
 .ring{position:absolute;width:80px;height:80px;margin:-40px;border:3px solid #fff4c5;border-radius:50%;animation:ring-out .8s ease-out forwards}
 .confetti{position:absolute;top:-90px;color:var(--color);font-size:var(--size);text-shadow:0 0 12px currentColor;animation:confetti-fall var(--duration) linear var(--delay) forwards;opacity:0}
@@ -135,7 +140,7 @@ select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1p
 #mosaic.softened{filter:blur(4px) brightness(.56);transform:scale(1.012)}
 #stage.fragmented.finale{z-index:16;opacity:1;transition:opacity var(--finale-fade,1.2s) ease}
 #stage.finale #cross{filter:drop-shadow(0 0 13px #fffbd8) drop-shadow(0 0 28px #ffe098)}
-#stage.finale .eyebrow,#stage.finale .intro{position:absolute;top:126px;left:0;width:100%;text-align:center;font-size:36px;font-weight:700;letter-spacing:.5px;color:#fff;text-shadow:0 3px 6px #072b24}
+#stage.finale .eyebrow,#stage.finale .intro{visibility:hidden}
 #stage.finale #message h1{color:#fff4b0;text-shadow:0 3px 6px #001c16,0 0 18px #0008}
 .tools{flex-wrap:wrap;justify-content:flex-end}
 #sound-settings{width:min(440px,90vw);border:1px solid #b6a16c;border-radius:16px;background:#163b32;color:#fff6da;padding:24px;box-shadow:0 18px 80px #0008}
@@ -148,7 +153,8 @@ select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1p
 #sound-settings .sound-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
 #sound-status{font-size:13px;color:#d7dec9}
 #unified-cross{position:absolute;inset:0;width:100%;height:100%;overflow:visible;visibility:hidden;opacity:0;pointer-events:none}
-#stage.finale #cross{visibility:hidden}
+/* display:none also hides descendants that explicitly use visibility:visible. */
+#stage.finale #cross{display:none}
 #stage.finale #unified-cross{visibility:visible;opacity:1}
 #unified-shape{filter:drop-shadow(0 0 14px #fff9d1) drop-shadow(0 0 34px #ffd27e)}
 </style>
@@ -309,10 +315,10 @@ select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1p
  const later=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);fn();},ms);timers.add(id);return id;};
  // Shared-edge puzzle geometry. Neighbours use opposite tabs/sockets on
  // precisely the same edge, so all 17 pieces form one interlocking cross.
- const crossSize=.86; // Leave a clear title area above the cross.
+ const crossSize=1; // Larger initial cross: only the theme is shown above it.
  const stemWidth=130*crossSize, armWidth=190*crossSize;
  const rowHeights=[60,60,75,65,44,40,40,55,50,38,38,40,55].map(height=>height*crossSize);
- const rowTops=[265];
+ const rowTops=[200];
  for(const height of rowHeights)rowTops.push(rowTops[rowTops.length-1]+height);
  const SVG_NS='http://www.w3.org/2000/svg';
  const hasCell=(col,row)=>departments.some(d=>d.col===col&&d.row===row);
@@ -379,6 +385,8 @@ select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1p
  const armBottom = Math.max(...armPieces.map(piece => piece.y + piece.height));
  $('unified-shape').setAttribute('d',
   `M${stemLeft},${topEdge} H${stemRight} V${armTop} H${armRight} V${armBottom} H${stemRight} V${bottomEdge} H${stemLeft} V${armBottom} H${armLeft} V${armTop} H${stemLeft} Z`);
+ // Finale is 14% smaller, with its top at 265 to leave room for the verse.
+ $('unified-shape').setAttribute('transform','translate(112 93) scale(.86)');
  function tileLayout(box){
   const size=Math.min(box.height*.72/24,box.width*.7/16);
   return endingMode==='cross3d'?{cw:size,ch:size,ox:(box.width-size*16)/2,oy:box.height*.12}:{cw:box.width/16,ch:box.height/9,ox:0,oy:0};
@@ -562,6 +570,7 @@ select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1p
      mosaic.classList.add('softened');
      stage.classList.add('finale');
      christmasSparkle();
+     cross.hidden=true;
      cross.setAttribute('aria-hidden','true');
      $('unified-cross').setAttribute('aria-hidden','false');
      update();
@@ -658,6 +667,7 @@ select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1p
   stopSounds();
   timers.forEach(clearTimeout);timers.clear();cancelReset();clearTimeout(toastTimer);$('toast').style.display='none';
   mosaicAnimations.forEach(a=>a.cancel());mosaicAnimations.clear();mosaic.replaceChildren();mosaic.classList.remove('active','depth','settled','softened');$('mosaic-caption').classList.remove('show');stage.classList.remove('fragmented','finale');phase='cross';
+  cross.hidden=false;
   cross.removeAttribute('aria-hidden');$('unified-cross').setAttribute('aria-hidden','true');
   placed.clear();busy=false;complete=false;cross.classList.remove('complete');stage.classList.remove('lit');$('message').classList.remove('show');effects.replaceChildren();
   departments.forEach(d=>{d.piece.style.transition='none';d.piece.classList.remove('falling','placed');d.piece.style.transform='';d.piece.setAttribute('aria-hidden','true');});update();
