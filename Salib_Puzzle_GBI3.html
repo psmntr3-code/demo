@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<!--
+PANDUAN OPERATOR PANGGUNG
+1. Buka file ini di Chrome / Edge. Semua fungsi offline; tidak memerlukan internet.
+2. Tekan F atau tombol FULLSCREEN. Tekan H untuk menyembunyikan/menampilkan panel.
+3. Klik tombol pelayanan atau tekan Spasi untuk keping berikutnya.
+   Urutan dari bawah ke atas mengikuti daftar 1–17:
+   Sekolah Minggu, Youth, WBI, PBI, COOL & Diaken, Pelayanan Jemaat,
+   Doa, Musik, Kreativitas, Keamanan, Sekretariat, Bendahara,
+   Koordinator Pastoral I, Koordinator Pastoral II, Koordinator Pastoral III,
+   Gembala, Jemaat.
+   Shortcut 1–9 untuk keping 1–9. Q, W, E, Y, U, I, O, P untuk keping 10–17.
+   Tombol pelayanan tetap dapat dipilih manual, termasuk di luar urutan.
+4. Tunggu puzzle mendarat sebelum menekan tombol berikutnya (sesuai kecepatan yang dipilih).
+   Input selama animasi diabaikan agar operator tidak menjatuhkan puzzle tanpa sengaja.
+5. Tekan R untuk reset. Untuk mencegah salah tekan, tekan R sekali lagi dalam
+   3 detik atau klik tombol KONFIRMASI RESET. Escape membatalkan konfirmasi.
+6. Bawaan pertunjukan adalah MOSAIK + SALIB TERANG dengan kecepatan 0,65×.
+   Pilih Efek akhir dan Kecepatan sebelum mulai. Angka lebih kecil memperlambat gerakan.
+   Saat 17 puzzle mendarat, salib menyala sebelum efek akhir dimulai. 
+   Untuk SALIB 3D: pecahan terlempar ke samping sampai hilang, jeda, lalu
+   terbang masuk bergiliran dan membentuk salib dari 144 puzzle jemaat.
+   PENUH LAYAR menyusun mosaik 16 × 9 dengan gerak melengkung dan bertahap. MOSAIK + SALIB TERANG menyusun
+   mosaik, menahannya 2 detik, menampilkan renungan bertahap selama 21 detik
+   dengan posisi awal teks pada 10% tinggi area tayang dari atas,
+   lalu memudarkan renungan selama 2,5 detik dan menampilkan satu salib utuh terang tanpa nama pelayanan di atasnya. Tekan H untuk memakai seluruh tinggi layar.
+   Tekan T / TEST AKHIR untuk langsung menguji rangkaian akhir.
+   R dua kali membatalkan animasi pada tahap mana pun dan kembali ke awal.
+   Foto dibaca otomatis dari subfolder foto di sebelah HTML.
+   Jika foto tidak ditemukan, keping tetap menampilkan ikon pengganti.
+   Pengaturan waktu dan jumlah keping ada pada MOSAIC_CONFIG di script.
+   Siapkan foto persegi 256 × 256 px. Namai 001.jpg sampai 144.jpg.
+   JPEG, PNG, dan WebP juga didukung, contoh foto/002.png.
+   Atur photoCount jika jumlah foto kurang dari 144 agar diulang.
+   Daftar photos opsional untuk nama khusus, contoh ["001.jpg", "foto-ibu.png"].
+   Semua nama pada daftar tersebut dibaca relatif terhadap photoFolder.
+   Jika memakai lokasi file, sertakan folder foto ketika memindahkan HTML.
+7. Persiapkan layar sebelum ibadah. Panel ditampilkan pada layar yang sama;
+   sembunyikan dengan H saat performance. Ini bukan panel terpisah di layar laptop.
+8. Judul dan slogan tampil di atas salib dengan warna kontras.
+   Saat pertama lengkap, salib tetap besar dan ayat belum tampil.
+   Ayat baru muncul saat salib utuh penutup menyala. Salib penutup 14% lebih kecil
+   untuk memberi ruang ayat, dengan posisi tetap aman di atas panel operator.
+   Salib terdiri dari 13 keping vertikal dan 4 keping pada kedua lengan.
+   Sekolah Minggu berada paling bawah, Jemaat paling atas.
+   Keping SVG memiliki tonjolan dan lekukan yang saling mengunci.
+   Puzzle awalnya redup; setelah 17 keping terpasang, semuanya menyala terang.
+   Latar Natal hijau dengan ornamen emas dibuat inline, tanpa aset eksternal.
+9. Refresh / tutup file akan mengosongkan salib. Tidak ada penyimpanan sesi otomatis.
+10. Musik dan efek suara berada dalam subfolder media:
+    musik-latar.mp3: lagu pilihan Anda, diputar saat HTML dibuka dan berulang
+    terus selama salib belum lengkap. Efek keping tidak menghentikan lagu ini.
+    Saat Spasi / tombol keping terakhir ditekan, musik latar mulai memudar.
+    Durasi fade mengikuti waktu jatuh keping terakhir sesuai speed yang dipilih.
+    Tepat saat keping terakhir terpasang, salib-ending1.mp3 mulai tanpa tambahan jeda.
+    Jika autoplay diblokir browser, klik / tekan keyboard sekali untuk mulai.
+    Tombol MUSIK di dialog SUARA dapat menjeda / melanjutkan musik latar.
+    Reset menghentikan suara penutup dan memulai musik latar dari awal.
+    Siapkan musik-latar.mp3 sendiri; file lagu tidak disertakan dalam HTML.
+    Efek keping dan tiga tahap penutup:
+    puzzle-place.mp3: diputar setiap keping salib mendarat.
+    salib-ending1.mp3: mulai saat keping terakhir terpasang, diputar sampai
+    benar-benar selesai berapa pun durasinya (tidak dipotong animasi).
+    salib-ending2.mp3: langsung mulai dari awal saat suara pertama
+    selesai, mengikuti durasi asli file dan tidak looping.
+    salib-ending3.mp3: langsung mulai saat salib-ending2.mp3 selesai.
+    Setelah suara ketiga selesai, berhenti (tidak looping).
+    Jika file kedua tidak ada / tidak dapat dibaca, browser otomatis memakai
+    salib-ending1.mp3 lagi dari awal sebagai suara kedua (tanpa menyalakan musik latar).
+    Semua file berada di folder media. Setelah menambah / mengganti file, refresh HTML.
+    Pergantian audio memakai kejadian ended suara pertama, tanpa menunggu
+    mosaik, renungan, atau salib terakhir. Urutannya 1 → 2 → 3 → berhenti.
+    Pergantian visual tetap mengikuti durasi animasi dan renungan seperti biasa.
+    Reset, menutup uji suara, atau mematikan suara membatalkan rangkaian audio.
+    Durasi renungan memakai reflectionMs (21000) dan reflectionFadeMs (2500)
+    pada MOSAIC_CONFIG. Foto jemaat diburamkan sejak renungan dimulai dan tetap
+    buram sepanjang teks memudar sampai salib terakhir menyala. Setiap baris memudar masuk selama 2,8 detik
+    (reflectionLineFadeMs); salib akhir muncul perlahan selama 4,5 detik
+    (finalRevealMs). Waktu ini tidak dipercepat oleh speed animasi.
+    Klik SUARA untuk mengatur volume, mematikan suara, atau menguji tiap file.
+    Buka HTML dan klik tombol / tekan keyboard sekali sebelum pertunjukan
+    agar browser mengizinkan audio. Gunakan tombol uji suara untuk pengecekan.
+    Foto ditampilkan utuh dengan tepian pastel, tanpa memperkecil keping.
+    photoInset:18 mengatur ruang aman foto dari lekukan puzzle.
+    Ganti file MP3 di media dengan nama yang sama untuk mengganti efek.
+    Jika memakai nama / format lain, ubah src pada elemen audio di bawah.
+    Menutup dialog uji menghentikan efek uji, tetapi musik latar tetap berjalan.
+    Mematikan Aktifkan suara juga menjeda musik latar; aktifkan untuk melanjutkan.
+    Disarankan projector 16:9, resolusi 1920×1080. F membutuhkan izin browser.
+-->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidup untuk Kristus</title>
+<style>
+:root{color-scheme:dark;--panel-height:min(43dvh,220px);--gold:#ffdf91}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#214f44;font-family:Arial,Helvetica,sans-serif;color:#fff}
+body{--available-height:calc(100dvh - var(--panel-height))}body.controls-hidden{--available-height:100dvh}
+#viewport{height:var(--available-height);width:100%;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#4b7b65 0%,#2d6151 42%,#1d4a41 100%)}
+#christmas-background{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#stage:before{content:'';position:absolute;left:365px;top:170px;width:870px;height:710px;background:radial-gradient(ellipse,#fff9cd80 0%,#ffe7a82b 40%,transparent 70%);opacity:0;transition:opacity 1.8s;pointer-events:none}
+#stage.lit:before{opacity:1}
+#stage{position:absolute;width:1600px;height:900px;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,1));transform-origin:center;isolation:isolate}
+.eyebrow{position:absolute;top:48px;left:0;width:100%;text-align:center;color:#fff4b0;font-weight:900;font-size:58px;letter-spacing:2px;text-shadow:0 3px 6px #072b24}
+.intro{position:absolute;top:126px;left:0;width:100%;text-align:center;font-size:36px;font-weight:700;letter-spacing:.5px;color:#fff;text-shadow:0 3px 6px #072b24}
+#cross{position:absolute;inset:0;transition:filter 1.7s}
+.slot,.piece{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.08;padding:5px 8px}
+.slot{pointer-events:none}.slot-art,.puzzle-art{position:absolute;left:-28px;top:-28px;width:calc(100% + 56px);height:calc(100% + 56px);overflow:visible;pointer-events:none}
+.slot-art path{fill:#123e3559;stroke:#d9ceaa66;stroke-width:1.7;stroke-linejoin:round}
+.piece{color:#20372e;font-size:23px;font-weight:900;will-change:transform;z-index:2;visibility:hidden}
+.puzzle-art{filter:brightness(.66) saturate(.65);transition:filter 1.8s}
+.puzzle-art .surface{fill:var(--pastel);stroke:#d6dfca;stroke-width:1.7;stroke-linejoin:round;transition:stroke 1.8s}
+.puzzle-art .sheen{fill:url(#piece-sheen);stroke:none;opacity:.35;transition:opacity 1.8s}
+.piece-label{position:relative;z-index:1;text-wrap:balance}
+.piece.long-label{font-size:18px}.piece.pastoral{font-size:20px}.piece.pastoral.stem{font-size:17px}.piece-label{white-space:pre-line}.piece.falling,.piece.placed{visibility:visible}.piece.falling{z-index:5}
+#cross.complete .puzzle-art{filter:brightness(1.16) saturate(1.06)}
+#cross.complete .surface{stroke:#fffce5;stroke-width:2.2}
+#cross.complete .sheen{opacity:.8}
+#cross.complete{filter:drop-shadow(0 0 12px #fffbd8) drop-shadow(0 0 30px #ffe098);animation:cross-pulse 3s 1.8s ease-in-out infinite}
+#message{position:absolute;top:18px;left:90px;width:1420px;padding:16px 24px 18px;text-align:center;opacity:0;transform:translateY(12px);transition:opacity 1.2s,transform 1.2s;pointer-events:none;z-index:12;background:linear-gradient(90deg,transparent,#092f27ed 15%,#092f27ed 85%,transparent);border-radius:18px}
+#message.show{opacity:1;transform:translateY(0)}#message h1{margin:0;font-size:68px;line-height:1.1;letter-spacing:2px;color:#fff4b0;text-shadow:0 3px 6px #001c16,0 0 18px #0008;font-weight:900}#message p{line-height:1.15;margin:10px 0 0;font-weight:700;text-shadow:0 2px 4px #001c16}#message .mission{font-size:38px;letter-spacing:.5px;color:#fff}#message .verse{display:none;font-size:32px;letter-spacing:.5px;color:#ffe391}
+#stage.lit .eyebrow,#stage.lit .intro{visibility:hidden}
+#stage.finale #message .verse{display:block;animation:verse-reveal 1.2s ease both}
+@keyframes verse-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#stage.finale #message .verse{animation:none}}
+#effects{position:absolute;inset:0;pointer-events:none;z-index:8}.spark{position:absolute;width:8px;height:8px;background:var(--color);border-radius:50%;box-shadow:0 0 14px var(--color);animation:spark-out .85s ease-out forwards}
+.ring{position:absolute;width:80px;height:80px;margin:-40px;border:3px solid #fff4c5;border-radius:50%;animation:ring-out .8s ease-out forwards}
+.confetti{position:absolute;top:-90px;color:var(--color);font-size:var(--size);text-shadow:0 0 12px currentColor;animation:confetti-fall var(--duration) linear var(--delay) forwards;opacity:0}
+
+.christmas-flake{position:absolute;top:-40px;color:#fff4cf;font-size:var(--size);opacity:0;text-shadow:0 0 8px #ffe3a0;animation:christmas-snow var(--duration) linear var(--delay) both;pointer-events:none}
+@keyframes christmas-snow{0%{opacity:0;transform:translate3d(0,0,0) rotate(0deg)}12%,75%{opacity:.7}100%{opacity:0;transform:translate3d(var(--drift),980px,0) rotate(100deg)}}
+@media(prefers-reduced-motion:reduce){.christmas-flake{display:none}}
+#operator{position:fixed;bottom:0;left:0;width:100%;height:var(--panel-height);overflow:auto;background:#101116;border-top:1px solid #39363e;padding:12px 18px;display:flex;flex-direction:column;gap:10px;z-index:30}
+.controls-hidden #operator{display:none}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-label{font-size:12px;letter-spacing:2px;color:#c5bba4;font-weight:700}.tools{display:flex;gap:6px}
+button{font:700 13px Arial,sans-serif;cursor:pointer;border:1px solid #55535f;border-radius:8px;padding:8px 12px;background:#22232c;color:#f5f4f8;touch-action:manipulation}button:hover{filter:brightness(1.2)}button:focus-visible{outline:3px solid #fff2aa;outline-offset:3px}button:disabled{cursor:default;filter:none}
+#buttons{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}.dept{position:relative;min-height:53px;color:#242133;border:0;background:var(--pastel);font-size:clamp(11px,1.1vw,17px);padding:8px 4px}.dept .key{display:inline-block;font-size:11px;opacity:.6;margin-right:5px}.dept.installed{background:#21232a;color:#bebfc7;box-shadow:inset 0 0 0 1px #444650}.dept.installed:after{content:' ✓';color:#c3edc8}.dept:disabled:not(.installed){opacity:.5}
+.panel-footer{display:flex;justify-content:space-between;gap:12px;color:#aaa9b4;font-size:12px}#status{color:#e8d7ac}#reset.confirm{background:#a43a3a;border-color:#ffaaaa}#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);padding:12px 20px;border:1px solid #a08756;border-radius:10px;background:#191712;color:#ffedc5;z-index:50;display:none;text-align:center}
+@keyframes spark-out{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+@keyframes ring-out{to{transform:scale(4);opacity:0}}
+@keyframes cross-pulse{0%,100%{filter:drop-shadow(0 0 14px #fffde3) drop-shadow(0 0 34px #ffde85)}50%{filter:drop-shadow(0 0 22px #fffef2) drop-shadow(0 0 52px #ffd269)}}
+@keyframes confetti-fall{0%{opacity:0;transform:translate(0,-30px) rotate(0)}8%,82%{opacity:.9}100%{opacity:0;transform:translate(var(--drift),1020px) rotate(var(--spin))}}
+@media(max-width:800px){:root{--panel-height:min(52dvh,390px)}#buttons{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.panel-label{display:none}.panel-top{justify-content:flex-end}.panel-footer{font-size:10px}.tools button{padding:7px 9px}.dept{min-height:48px;font-size:12px}}
+/* Mosaic: only transform/opacity animate. No canvas, physics loop or
+   per-tile blur. Compositor hints and animation objects are released at rest. */
+#mosaic{position:absolute;inset:0;z-index:15;overflow:hidden;pointer-events:none;display:none}
+#mosaic.active{display:block}
+.mosaic-tile{position:absolute;transform-origin:top left;contain:layout style}
+.mosaic-tile svg{position:absolute;left:-20%;top:-20%;width:140%;height:140%;overflow:visible}
+.mosaic-tile .tile-face{stroke:#f8f2d0;stroke-width:1;stroke-linejoin:round}
+.mosaic-tile .person{fill:#466756;opacity:.2}
+#stage.fragmented{opacity:0;transition:opacity var(--break-fade,.45s);pointer-events:none}
+#stage.fragmented #cross{animation:none;filter:none}
+#mosaic-caption{position:absolute;left:50%;top:2%;bottom:auto;transform:translate(-50%,12px);opacity:0;transition:opacity .8s,transform .8s;z-index:17;background:#092f27ed;border:1px solid #eedba980;border-radius:14px;padding:16px 26px;color:#fff4b0;font-size:clamp(30px,4.25vw,68px);font-weight:900;line-height:1.1;text-align:center;white-space:normal;width:min(1420px,94%);pointer-events:none;text-shadow:0 2px 5px #001c16}
+#mosaic-caption strong,#mosaic-caption span,#mosaic-caption small{display:block}#mosaic-caption span{font-size:.56em;color:#fff;margin-top:10px}#mosaic-caption small{font-size:.47em;color:#ffe391;font-weight:700;margin-top:10px}
+#mosaic-caption.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.tools{gap:4px;flex-wrap:wrap;justify-content:flex-end}.tools button{font-size:10px}#mosaic-caption{padding:10px;white-space:normal;width:90%}}
+/* One lightweight overlay; photos remain visible beneath its soft dark shade. */
+#reflection{position:absolute;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.8s ease;background:radial-gradient(ellipse at center,#082a23ed 0%,#082a23c9 48%,#082a2394 100%)}
+#reflection.active{opacity:1;visibility:visible;transition-delay:0s}
+/* Keep the entire message intact until this opacity animation finishes. */
+#reflection.fading{animation:reflection-fade-out var(--reflection-fade,2500ms) ease-in-out both;transition:none}
+@keyframes reflection-fade-out{from{opacity:1}to{opacity:0}}
+.reflection-copy{position:absolute;top:10%;left:50%;transform:translateX(-50%);width:92%;max-width:1440px;text-align:center;color:#fff9e6;font-size:clamp(17px,min(3.1vw,5.2vh),54px);font-weight:700;line-height:1.35;text-shadow:0 3px 8px #001b16}
+.reflection-copy p{margin:10px 0;opacity:0}
+/* Keyframes guarantee a transparent first frame, even when the overlay and
+   first line are activated in the same browser paint. */
+.reflection-copy p.revealed{animation:reflection-line-reveal var(--line-reveal,2800ms) cubic-bezier(.25,.1,.25,1) both}
+@keyframes reflection-line-reveal{from{opacity:0}to{opacity:1}}
+.reflection-copy strong{color:#ffe69b;font-weight:900}
+/* These fades change only opacity, so reduced-motion still gets a soft handoff. */
+@media(prefers-reduced-motion:reduce){.reflection-copy p{transition:none}}
+
+select{font:700 12px Arial,sans-serif;background:#25382f;color:#fff1ce;border:1px solid #8f936f;border-radius:8px;padding:7px;max-width:205px}
+#mosaic.depth{perspective:1000px}
+#mosaic.depth:before{content:'';position:absolute;inset:5% 20%;background:radial-gradient(ellipse,#ffe6a738,transparent 68%);opacity:0;transition:opacity 1s}
+#mosaic.depth.settled:before{opacity:1}
+#mosaic.depth .tile-face{stroke:#fff6d8;stroke-width:1.15}
+/* One static blur for the complete mosaic; never animate per-photo filters. */
+#mosaic.softened{filter:blur(8px) brightness(.45);transform:scale(1.02)}
+#stage.fragmented.finale{z-index:16;opacity:1;transition:opacity var(--finale-fade,1.2s) ease}
+#stage.finale #cross{filter:drop-shadow(0 0 13px #fffbd8) drop-shadow(0 0 28px #ffe098)}
+#stage.finale .eyebrow,#stage.finale .intro{visibility:hidden}
+#stage.finale #message h1{color:#fff4b0;text-shadow:0 3px 6px #001c16,0 0 18px #0008}
+.tools{flex-wrap:wrap;justify-content:flex-end}
+#sound-settings{width:min(440px,90vw);border:1px solid #b6a16c;border-radius:16px;background:#163b32;color:#fff6da;padding:24px;box-shadow:0 18px 80px #0008}
+#sound-settings::backdrop{background:#0009}
+#sound-settings h2{margin:0 0 18px;font-size:24px}
+#sound-settings .sound-tests{display:grid;gap:10px;margin:20px 0}
+#sound-settings .sound-tests button{text-align:left;padding:13px}
+#sound-settings .volume-label{display:flex;justify-content:space-between;margin-top:18px}
+#sound-settings input[type=range]{width:100%;margin:12px 0;accent-color:#f1d195}
+#sound-settings .sound-footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#music-status{font-size:14px;line-height:1.4;color:#fff0bc;margin:10px 0}.background-controls{margin-top:16px;padding-top:16px;border-top:1px solid #b6a16c55}
+#sound-status{font-size:13px;color:#d7dec9}
+#unified-cross{position:absolute;inset:0;width:100%;height:100%;overflow:visible;visibility:hidden;opacity:0;pointer-events:none}
+/* display:none also hides descendants that explicitly use visibility:visible. */
+#stage.finale #cross{display:none}
+#stage.finale #unified-cross{visibility:visible;animation:final-cross-reveal var(--cross-reveal,4500ms) cubic-bezier(.25,.1,.25,1) both}
+@keyframes final-cross-reveal{from{opacity:0}to{opacity:1}}
+#unified-shape{filter:drop-shadow(0 0 14px #fff9d1) drop-shadow(0 0 34px #ffd27e)}
+</style>
+</head>
+<body>
+<main id="viewport" aria-label="Panggung puzzle salib">
+ <svg id="christmas-background" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+   <linearGradient id="piece-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#697154" stop-opacity=".12"/></linearGradient>
+   <g id="pine-sprig" fill="none" stroke-linecap="round">
+    <path d="M-35 20 Q100 38 285 212" stroke="#b1c8a1" stroke-width="3"/>
+    <g stroke="#a5bd91" stroke-width="3" opacity=".65">
+     <path d="M27 36 L25 98 M27 36 L88 13 M66 56 L60 128 M66 56 L132 34 M108 84 L100 156 M108 84 L176 64 M152 116 L143 189 M152 116 L220 97 M194 153 L192 218 M194 153 L257 134 M234 191 L239 245 M234 191 L293 176"/>
+     <path d="M8 32 L-6 73 M48 47 L47 103 M87 70 L86 131 M132 102 L126 163 M175 136 L169 198 M216 173 L215 231" stroke-width="1.5"/>
+    </g>
+   </g>
+   <g id="ornament" fill="none" stroke="#e7cb8f"><path d="M0 0 V76" opacity=".5"/><rect x="-6" y="76" width="12" height="9" rx="2"/><circle cy="108" r="23" fill="#ddc493" fill-opacity=".10"/><path d="M-23 108 Q0 90 23 108 M-23 108 Q0 126 23 108 M0 85 Q-16 108 0 131 M0 85 Q16 108 0 131" opacity=".45"/></g>
+   <g id="christmas-star" fill="#f2dba8"><path d="M0-19 5-5 19 0 5 5 0 19-5 5-19 0-5-5Z"/></g>
+  </defs>
+  <g opacity=".7"><use href="#pine-sprig"/><use href="#pine-sprig" transform="translate(1600 0) scale(-1 1)"/></g>
+  <g opacity=".7"><use href="#ornament" transform="translate(235 0)"/><use href="#ornament" transform="translate(1365 0)"/></g>
+  <g opacity=".55"><use href="#christmas-star" transform="translate(385 120) scale(.7)"/><use href="#christmas-star" transform="translate(1215 120) scale(.7)"/><use href="#christmas-star" transform="translate(150 375) scale(.45)"/><use href="#christmas-star" transform="translate(1450 375) scale(.45)"/><use href="#christmas-star" transform="translate(315 620) scale(.5)"/><use href="#christmas-star" transform="translate(1285 620) scale(.5)"/></g>
+  <g fill="#e9d8af" opacity=".25"><circle cx="340" cy="275" r="2"/><circle cx="1260" cy="275" r="2"/><circle cx="100" cy="550" r="3"/><circle cx="1500" cy="550" r="3"/><circle cx="460" cy="470" r="2"/><circle cx="1140" cy="470" r="2"/><circle cx="210" cy="735" r="2"/><circle cx="1390" cy="735" r="2"/></g>
+  <g fill="#a9c1a1" opacity=".14"><path d="M65 900V865H9L46 816H22L64 758H43L85 685L127 758H106L148 816H124L161 865H105V900Z"/><path d="M1495 900V865H1439L1476 816H1452L1494 758H1473L1515 685L1557 758H1536L1578 816H1554L1591 865H1535V900Z"/></g>
+  <path d="M0 883Q400 845 800 880T1600 883" fill="none" stroke="#ddc899" stroke-opacity=".18"/>
+ </svg>
+ <div id="stage">
+  <div class="eyebrow">HIDUP UNTUK KRISTUS</div>
+  <div class="intro">Satu Panggilan. Banyak Talenta. Satu Misi.</div>
+  <div id="cross" aria-label="Salib dari 17 pelayanan dan jemaat"></div>
+  <svg id="unified-cross" viewBox="0 0 1600 900" role="img" aria-label="Salib utuh menyala" aria-hidden="true">
+   <defs><linearGradient id="unified-light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1ab"/><stop offset=".45" stop-color="#fffef4"/><stop offset="1" stop-color="#ffe39a"/></linearGradient></defs>
+   <path id="unified-shape" fill="url(#unified-light)"/>
+  </svg>
+  <div id="effects" aria-hidden="true"></div>
+  <div id="message"><h1>HIDUP UNTUK KRISTUS</h1><p class="mission">Satu Panggilan. Banyak Talenta. Satu Misi.</p><p class="verse">Matius 28:19–20 (Amanat Agung)</p></div>
+ </div>
+ <div id="mosaic" aria-label="Puzzle jemaat 144 keping"></div>
+ <div id="mosaic-caption"><strong>HIDUP UNTUK KRISTUS</strong><span>Satu Panggilan. Banyak Talenta. Satu Misi.</span><small>Matius 28:19–20 (Amanat Agung)</small></div>
+ <section id="reflection" aria-label="Renungan panggilan bersama" aria-hidden="true">
+  <div class="reflection-copy">
+   <p data-reflection-line>Setiap wajah menyimpan cerita.</p>
+   <p data-reflection-line>Setiap hidup berharga bagi-Nya.</p>
+   <p data-reflection-line>Setiap talenta Tuhan percayakan untuk sebuah tujuan…</p>
+   <p data-reflection-line>untuk <strong>hidup bagi Kristus</strong></p>
+   <p data-reflection-line>dan membawa <strong>kasih-Nya kepada dunia.</strong></p>
+  </div>
+ </section>
+</main>
+<section id="operator" aria-label="Panel operator">
+ <div class="panel-top"><span class="panel-label">BAWAH → ATAS</span><div class="tools"><select id="ending-mode" aria-label="Efek akhir"><option value="cross3d">SALIB 3D · TERBANG KEMBALI</option><option value="screen">PUZZLE PENUH LAYAR</option><option value="overlay" selected>MOSAIK + SALIB TERANG</option></select>
+ <select id="effect-speed" aria-label="Kecepatan efek" title="Kecepatan gerak puzzle"><option value="0.5">LAMBAT · 0,5×</option><option value="0.65" selected>PELAN · 0,65×</option><option value="0.8">PELAN · 0,8×</option><option value="1">NORMAL · 1×</option><option value="1.25">CEPAT · 1,25×</option></select><button id="open-sound" aria-haspopup="dialog">SUARA</button><button id="test-ending">T · TEST AKHIR</button><button id="next">SPASI · BERIKUTNYA</button><button id="hide">H · SEMBUNYIKAN</button><button id="fullscreen">F · FULLSCREEN</button><button id="reset">R · RESET</button></div></div>
+ <div id="buttons"></div>
+ <div class="panel-footer"><span id="status" role="status" aria-live="polite"></span><span>1–9 / QWEYUIOP Pilih pelayanan &nbsp;·&nbsp; H Panel &nbsp;·&nbsp; R Reset &nbsp;·&nbsp; F Fullscreen</span></div>
+</section>
+<audio id="background-music" src="media/musik-latar.mp3" preload="auto" loop hidden></audio>
+<audio id="sound-piece" src="media/puzzle-place.mp3" preload="auto" hidden></audio>
+<audio id="sound-ending" src="media/salib-ending1.mp3" preload="auto" hidden></audio>
+<audio id="sound-ending-final" preload="auto" hidden>
+ <source id="ending-final-primary" src="media/salib-ending2.mp3" type="audio/mpeg">
+ <source id="ending-final-fallback" src="media/salib-ending1.mp3" type="audio/mpeg">
+</audio>
+<audio id="sound-ending-third" src="media/salib-ending3.mp3" preload="auto" hidden></audio>
+<dialog id="sound-settings" aria-labelledby="sound-title">
+ <h2 id="sound-title">Suara pertunjukan</h2>
+ <label><input id="sound-enabled" type="checkbox" checked> Aktifkan suara</label>
+ <label class="volume-label" for="sound-volume"><span>Volume efek</span><output id="sound-volume-value">70%</output></label>
+ <input id="sound-volume" type="range" min="0" max="100" step="5" value="70">
+ <div class="background-controls">
+  <button id="toggle-music" type="button">MUSIK · MULAI</button>
+  <p id="music-status" role="status">Menyiapkan musik latar…</p>
+ </div>
+ <div class="sound-tests">
+  <button type="button" data-sound="piece">Uji keping tersambung</button>
+  <button type="button" data-sound="ending">Uji penutup 1 → 2 → 3</button>
+  <button type="button" data-sound="final">Uji penutup 2 → 3</button>
+  <button type="button" data-sound="third">Uji penutup 3 saja</button>
+  <small id="ending-final-note">Suara kedua memakai file akhir; otomatis memakai file pertama jika tidak tersedia.</small>
+ </div>
+ <div class="sound-footer"><span id="sound-status" role="status">Siap diuji.</span><button id="close-sound" type="button">TUTUP</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+(() => {
+ // 13 stem cells plus four arm cells. Space follows this stage cue order.
+ const departments = [
+  {name:'Sekolah Minggu', color:'#FFD1DC', col:0, row:12},
+  {name:'Youth', color:'#FFDFD3', col:0, row:11},
+  {name:'WBI', color:'#E2F0CB', col:0, row:10},
+  {name:'PBI', color:'#C7CEEA', col:0, row:9},
+  {name:'COOL & Diaken', color:'#B5EAD7', col:0, row:8},
+  {name:'Pelayanan Jemaat', color:'#FFFFD8', col:0, row:7},
+  {name:'Doa', color:'#D5AAFF', col:0, row:6},
+  {name:'Musik', color:'#A0E7E5', col:0, row:5},
+  {name:'Kreativitas', color:'#FFB7B2', col:0, row:4},
+  {name:'Keamanan', color:'#D6EAF8', col:-1, row:3},
+  {name:'Sekretariat', color:'#FADBD8', col:0, row:3},
+  {name:'Bendahara', color:'#E8DAEF', col:1, row:3},
+  {name:'Koordinator Pastoral I', color:'#D5F5E3', col:-1, row:2},
+  {name:'Koordinator Pastoral II', color:'#FCF3CF', col:0, row:2},
+  {name:'Koordinator Pastoral III', color:'#F6DDCC', col:1, row:2},
+  {name:'Gembala', color:'#D4E6F1', col:0, row:1},
+  {name:'Jemaat', color:'#F9E79F', col:0, row:0}
+ ];
+ const departmentKeys = ['1','2','3','4','5','6','7','8','9','q','w','e','y','u','i','o','p'];
+ const $ = id => document.getElementById(id);
+ const cross=$('cross'), effects=$('effects'), stage=$('stage');
+ const soundCues = {
+  piece: {audio: $('sound-piece'), gain: .65, label: 'Keping tersambung'},
+  ending: {audio: $('sound-ending'), gain: .9, label: 'Salib lengkap dan renungan'},
+  final: {audio: $('sound-ending-final'), gain: .9, label: 'Penutup kedua'},
+  third: {audio: $('sound-ending-third'), gain: .9, label: 'Penutup ketiga'}
+ };
+ // Start at the selected track; cancellation stops all later tracks too.
+ const endingTracks=['ending','final','third'];
+ let endingSequenceActive = false;
+ let endingSequenceCurrent = null;
+ const reportedSoundErrors = new Set();
+ let soundEnabled = true;
+ let soundVolume = .7;
+
+ // Background music is independent of short cues: never rewind it on piece drops.
+ const backgroundMusic = $('background-music');
+ let backgroundRequested = true;
+ let backgroundPending = false;
+ let backgroundGeneration = 0;
+ let backgroundFadeTimer = 0;
+ let backgroundFadeLevel = 1;
+ let backgroundTransitionPending = false;
+ let backgroundMessage = 'Menyiapkan musik latar…';
+ function updateMusicControl() {
+  const playing = !backgroundMusic.paused;
+  $('toggle-music').disabled = complete || backgroundTransitionPending || !soundEnabled;
+  $('toggle-music').textContent = complete ? 'MUSIK · SELESAI'
+   : playing ? 'MUSIK · JEDA' : 'MUSIK · MULAI';
+  $('music-status').textContent = backgroundTransitionPending ? 'Musik latar memudar perlahan…'
+   : complete ? 'Musik latar berhenti. Suara penutup digunakan.'
+   : !soundEnabled ? 'Suara dimatikan.' : backgroundMessage;
+ }
+ function stopBackground(rewind = false) {
+  clearTimeout(backgroundFadeTimer);
+  backgroundFadeTimer=0;
+  backgroundTransitionPending=false;
+  backgroundFadeLevel=1;
+  backgroundGeneration++;
+  backgroundPending = false;
+  backgroundMusic.pause();
+  if (rewind) backgroundMusic.currentTime = 0;
+  backgroundMessage = 'Musik latar dijeda.';
+  updateMusicControl();
+ }
+ function startBackground() {
+  if (complete || !soundEnabled || !backgroundRequested) return;
+  if (backgroundPending || !backgroundMusic.paused) return;
+  const generation = ++backgroundGeneration;
+  backgroundPending = true;
+  backgroundMusic.loop = true;
+  backgroundMusic.volume = soundVolume * .55 * backgroundFadeLevel;
+  backgroundMusic.playbackRate = 1;
+  // Calling play directly from a gesture also unlocks browsers that block autoplay.
+  backgroundMusic.play().then(() => {
+   if (generation !== backgroundGeneration) return;
+   backgroundMessage = 'Musik latar berjalan · berulang sampai salib lengkap.';
+   updateMusicControl();
+  }).catch(error => {
+   if (generation !== backgroundGeneration || error.name === 'AbortError') return;
+   backgroundMessage = error.name === 'NotAllowedError'
+    ? 'Klik atau tekan keyboard untuk memulai musik latar.'
+    : 'Letakkan lagu pilihan Anda di media/musik-latar.mp3, lalu buka ulang HTML.';
+   updateMusicControl();
+  }).finally(() => {
+   if (generation === backgroundGeneration) backgroundPending = false;
+  });
+ }
+ // A short, cancellable volume envelope; no audio processing library is needed.
+ function fadeBackgroundForLastPiece(durationMs) {
+  clearTimeout(backgroundFadeTimer);
+  backgroundFadeTimer=0;
+  backgroundRequested=false; // Do not restart from operator gestures during the last drop.
+  if(complete)return;
+  if(!soundEnabled||backgroundMusic.paused||backgroundMusic.volume===0){
+   stopBackground(true);
+   return;
+  }
+  const generation=++backgroundGeneration;
+  const startedAt=performance.now();
+  const initialLevel=backgroundFadeLevel;
+  backgroundPending=false;
+  backgroundTransitionPending=true;
+  updateMusicControl();
+  function step(){
+   if(generation!==backgroundGeneration||complete||!soundEnabled)return;
+   const progress=Math.min(1,(performance.now()-startedAt)/durationMs);
+   const eased=progress*progress*(3-2*progress);
+   backgroundFadeLevel=initialLevel*(1-eased);
+   backgroundMusic.volume=soundVolume*.55*backgroundFadeLevel;
+   if(progress<1){backgroundFadeTimer=setTimeout(step,Math.min(40,Math.max(1,durationMs-(performance.now()-startedAt))));return;}
+   // Audio one is triggered by celebrate(), never by this fading timer.
+   stopBackground(true);
+  }
+  step();
+ }
+ function resumeBackgroundFromGesture() {
+  startBackground();
+ }
+ // End background music helpers.
+
+ function setSoundRate(audio) {
+  const targetMs = Number(audio.dataset.targetDuration || 0);
+  audio.playbackRate = targetMs > 0 && Number.isFinite(audio.duration)
+   ? Math.min(4, Math.max(.25, audio.duration * 1000 / targetMs))
+   : 1;
+ }
+ function playSound(name, durationMs = 0) {
+  if (!soundEnabled) return;
+  if(endingTracks.includes(name)){
+   endingSequenceActive=true;
+   endingSequenceCurrent=name;
+   for(const track of endingTracks){
+    if(track===name)continue;
+    soundCues[track].audio.pause();
+    soundCues[track].audio.currentTime=0;
+   }
+  }
+  const cue = soundCues[name];
+  const audio = cue.audio;
+  audio.pause();
+  audio.currentTime = 0;
+  audio.volume = soundVolume * cue.gain;
+  audio.preservesPitch = true;
+  audio.dataset.targetDuration = String(durationMs);
+  setSoundRate(audio);
+  audio.play().then(() => {
+   if (!audio.paused) $('sound-status').textContent = cue.label;
+  }).catch(error => {
+   if (error.name === 'AbortError') return;
+   const message = error.name === 'NotAllowedError'
+    ? 'Klik SUARA dan uji suara sekali agar browser mengizinkan audio.'
+    : 'Suara belum tersedia. Periksa file MP3 dalam folder media.';
+   $('sound-status').textContent = message;
+   if (!reportedSoundErrors.has(name)) {
+    reportedSoundErrors.add(name);
+    notice(message);
+   }
+  });
+ }
+ // Native source selection works for file:// as well as HTTP: if the first
+ // source is missing/unsupported, the browser tries the second automatically.
+ // The final cue uses a separate audio element, so fallback restarts at zero.
+ $('ending-final-primary').addEventListener('error', () => {
+  soundCues.final.label='Penutup kedua · memakai suara pertama';
+  $('ending-final-note').textContent='File akhir tidak tersedia. Suara kedua otomatis memakai salib-ending1.mp3 dari awal.';
+ });
+ $('ending-final-fallback').addEventListener('error', () => {
+  $('ending-final-note').textContent='Kedua file penutup belum tersedia. Periksa folder media.';
+ });
+ // Each next track starts directly on the preceding track's natural end.
+ // A separate element for track two preserves fallback-to-one without looping.
+ endingTracks.forEach((name,index)=>{
+  soundCues[name].audio.addEventListener('ended',()=>{
+   if(!soundEnabled||!endingSequenceActive||endingSequenceCurrent!==name
+    ||!soundCues[name].audio.ended)return;
+   const next=endingTracks[index+1];
+   if(next)playSound(next);
+   else {endingSequenceActive=false;endingSequenceCurrent=null;}
+  });
+ });
+ function stopSounds() {
+  // Reset/mute/testing must also cancel a pending music handoff.
+  if(backgroundTransitionPending)stopBackground(true);
+  endingSequenceActive=false;
+  endingSequenceCurrent=null;
+  for (const cue of Object.values(soundCues)) {
+   cue.audio.pause();
+   cue.audio.currentTime = 0;
+   cue.audio.playbackRate = 1;
+   delete cue.audio.dataset.targetDuration;
+  }
+  $('sound-status').textContent = 'Siap diuji.';
+ }
+ for (const cue of Object.values(soundCues)) {
+  cue.audio.addEventListener('loadedmetadata', () => setSoundRate(cue.audio));
+  cue.audio.addEventListener('ended', () => {
+   if ($('sound-status').textContent === cue.label) $('sound-status').textContent = 'Selesai.';
+  });
+ }
+
+ // 16 × 9 = 144 lightweight pieces, matching 16:9 projection.
+ // Photos are loaded relative to this HTML from the foto subfolder.
+ // Empty photos uses numbered files. photoCount controls how many unique faces repeat.
+ const MOSAIC_CONFIG={columns:16,rows:9,glowHoldMs:3500,travelMs:4500,staggerMs:650,outMs:1100,gapMs:500,flyMs:1700,flyStepMs:24,overlayHoldMs:2000,reflectionMs:21000,reflectionRevealMs:[0,4320,8640,12720,15600],reflectionFadeMs:2500,reflectionLineFadeMs:2800,finalRevealMs:4500,photoFolder:"foto",photoCount:144,photoInset:18,photos:[]};
+ const mosaic=$('mosaic'), mosaicAnimations=new Set();
+ const reflection=$('reflection');
+ const reflectionLines=Array.from(reflection.querySelectorAll('[data-reflection-line]'));
+ let phase='cross', endingMode='overlay';
+ let effectSpeed=Number($('effect-speed').value);
+ const motionMs=ms=>Math.round(ms/effectSpeed);
+ function readSpeed(){
+  effectSpeed=Number($('effect-speed').value);
+  stage.style.setProperty('--break-fade',motionMs(450)+'ms');
+  stage.style.setProperty('--finale-fade',Math.round(MOSAIC_CONFIG.finalRevealMs*.45)+'ms');
+  stage.style.setProperty('--cross-reveal',MOSAIC_CONFIG.finalRevealMs+'ms');
+ }
+
+ const placed = new Set();
+ const timers = new Set();
+ let busy=false, complete=false, resetDeadline=0, toastTimer=0, resetTimer=0;
+ const later=(fn,ms)=>{const id=setTimeout(()=>{timers.delete(id);fn();},ms);timers.add(id);return id;};
+ // Shared-edge puzzle geometry. Neighbours use opposite tabs/sockets on
+ // precisely the same edge, so all 17 pieces form one interlocking cross.
+ const crossSize=1; // Larger initial cross: only the theme is shown above it.
+ const stemWidth=130*crossSize, armWidth=190*crossSize;
+ const rowHeights=[60,60,75,65,44,40,40,55,50,38,38,40,55].map(height=>height*crossSize);
+ const rowTops=[200];
+ for(const height of rowHeights)rowTops.push(rowTops[rowTops.length-1]+height);
+ const SVG_NS='http://www.w3.org/2000/svg';
+ const hasCell=(col,row)=>departments.some(d=>d.col===col&&d.row===row);
+ function puzzlePath(d){
+  const width=d.width,height=d.height;
+  const edges=[
+   {x:0,y:0,dx:1,dy:0,len:width,sign:hasCell(d.col,d.row-1)?1:0},
+   {x:width,y:0,dx:0,dy:1,len:height,sign:hasCell(d.col+1,d.row)?1:0},
+   {x:width,y:height,dx:-1,dy:0,len:width,sign:hasCell(d.col,d.row+1)?-1:0},
+   {x:0,y:height,dx:0,dy:-1,len:height,sign:hasCell(d.col-1,d.row)?-1:0}
+  ];
+  const point=(e,t,n=0)=>`${e.x+e.dx*t+e.dy*n},${e.y+e.dy*t-e.dx*n}`;
+  const radius=7;
+  let path=`M${radius},0`;
+  edges.forEach((e,i)=>{
+   const c=e.len/2,s=e.sign;
+   const neighbourRow = i===0 ? d.row-1 : d.row+1;
+   const depth = i===0 || i===2
+    ? Math.min(27, height*.25, (rowHeights[neighbourRow] || height)*.25)
+    : 20;
+   const curve = (distance,normal=0)=>point(e,distance,normal*depth/27);
+   if(s){
+    path+=` L${curve(c-14)} C${curve(c-7)} ${curve(c-9,5*s)} ${curve(c-14,10*s)}`;
+    path+=` C${curve(c-25,27*s)} ${curve(c+25,27*s)} ${curve(c+14,10*s)}`;
+    path+=` C${curve(c+9,5*s)} ${curve(c+7)} ${curve(c+14)}`;
+   }
+   const next=edges[(i+1)%4];
+   path+=` L${point(e,e.len-radius)} Q${point(e,e.len)} ${point(next,radius)}`;
+  });
+  return path+' Z';
+ }
+ function art(d,path,isSlot){
+  const svg=document.createElementNS(SVG_NS,'svg');svg.setAttribute('viewBox',`-28 -28 ${d.width+56} ${d.height+56}`);svg.classList.add(isSlot?'slot-art':'puzzle-art');svg.setAttribute('aria-hidden','true');
+  const surface=document.createElementNS(SVG_NS,'path');surface.setAttribute('d',path);surface.classList.add('surface');svg.append(surface);
+  if(!isSlot){const sheen=surface.cloneNode();sheen.setAttribute('class','sheen');svg.append(sheen);}
+  return svg;
+ }
+ departments.forEach((d,i)=>{
+  d.width=d.col===0?stemWidth:armWidth;
+  d.height=rowHeights[d.row];
+  d.y=rowTops[d.row];
+  const stemLeft=(1600-stemWidth)/2;
+  d.x=d.col<0?stemLeft-armWidth:d.col>0?stemLeft+stemWidth:stemLeft;
+  const geometry=`left:${d.x}px;top:${d.y}px;width:${d.width}px;height:${d.height}px`;
+  const path=puzzlePath(d);
+  const slot=document.createElement('div');slot.className='slot';slot.style.cssText=geometry;slot.setAttribute('aria-hidden','true');slot.append(art(d,path,true));cross.append(slot);
+  const piece=document.createElement('div');piece.className='piece'+(d.name.length>10?' long-label':'');piece.style.cssText=geometry+';--pastel:'+d.color;piece.setAttribute('aria-hidden','true');piece.append(art(d,path,false));
+  piece.classList.toggle('pastoral', d.name.startsWith('Koordinator'));
+  piece.classList.toggle('stem', d.col===0);
+  const label=document.createElement('span');label.className='piece-label';label.textContent=d.name.replace('Koordinator ', 'Koordinator\n');piece.append(label);cross.append(piece);d.piece=piece;
+  const button=document.createElement('button');button.className='dept';button.style.setProperty('--pastel',d.color);const keyText = i<9 ? String(i+1) : `${i+1} · ${departmentKeys[i].toUpperCase()}`;
+  button.innerHTML=`<span class="key">${keyText}</span>${d.name}`;
+  button.setAttribute('aria-keyshortcuts',departmentKeys[i]);button.setAttribute('aria-label',`${i+1}. Jatuhkan puzzle ${d.name}`);button.addEventListener('click',()=>drop(i));$('buttons').append(button);d.button=button;
+ });
+ // The finale reuses the assembled cross outline as one uninterrupted shape.
+ const armPieces = departments.filter(department => department.col !== 0);
+ const stemLeft = (1600 - stemWidth) / 2;
+ const stemRight = stemLeft + stemWidth;
+ const topEdge = rowTops[0];
+ const bottomEdge = rowTops[rowTops.length - 1];
+ const armLeft = Math.min(...armPieces.map(piece => piece.x));
+ const armRight = Math.max(...armPieces.map(piece => piece.x + piece.width));
+ const armTop = Math.min(...armPieces.map(piece => piece.y));
+ const armBottom = Math.max(...armPieces.map(piece => piece.y + piece.height));
+ $('unified-shape').setAttribute('d',
+  `M${stemLeft},${topEdge} H${stemRight} V${armTop} H${armRight} V${armBottom} H${stemRight} V${bottomEdge} H${stemLeft} V${armBottom} H${armLeft} V${armTop} H${stemLeft} Z`);
+ // Finale is 14% smaller, with its top at 265 to leave room for the verse.
+ $('unified-shape').setAttribute('transform','translate(112 93) scale(.86)');
+ function tileLayout(box){
+  const size=Math.min(box.height*.72/24,box.width*.7/16);
+  return endingMode==='cross3d'?{cw:size,ch:size,ox:(box.width-size*16)/2,oy:box.height*.12}:{cw:box.width/16,ch:box.height/9,ox:0,oy:0};
+ }
+ function fit(){
+  const box=$('viewport').getBoundingClientRect();stage.style.setProperty('--scale',Math.min(box.width/1600,box.height/900));
+  if(mosaic.childElementCount){const g=tileLayout(box);for(const tile of mosaic.children){tile.style.left=g.ox+Number(tile.dataset.col)*g.cw+'px';tile.style.top=g.oy+Number(tile.dataset.row)*g.ch+'px';tile.style.width=g.cw+'px';tile.style.height=g.ch+'px';}}
+ }
+ new ResizeObserver(fit).observe($('viewport'));fit();
+ function update(){
+  departments.forEach((d,i)=>{d.button.disabled=busy||placed.has(i);d.button.classList.toggle('installed',placed.has(i));});
+  $('next').disabled=busy||placed.size===departments.length; $('ending-mode').disabled=complete; $('effect-speed').disabled=busy||complete;
+  const next=departments.find((_,i)=>!placed.has(i));
+  $('status').textContent=complete?(phase==='overlay'?'Salib terang · Hidup untuk Kristus':phase==='reflection'?'Renungan · Setiap hidup berharga bagi-Nya':phase==='mosaic'?'144 keping · Satu panggilan, satu misi':phase==='scatter'?(endingMode==='cross3d'?'Pecahan menghilang → terbang kembali membentuk salib…':'Keping menyebar dan menyatu…'):'Salib menyala · Berikutnya: puzzle jemaat') :busy?'Puzzle sedang turun…':`${placed.size} / ${departments.length} terpasang · Berikutnya: ${next?next.name:'—'}`;
+ }
+ function burst(d){
+  playSound('piece');
+  const cx=d.x+d.width/2,cy=d.y+d.height/2;
+  const ring=document.createElement('i');ring.className='ring';ring.style.cssText=`left:${cx}px;top:${cy}px`;effects.append(ring);later(()=>ring.remove(),850);
+  for(let n=0;n<24;n++){
+   const a=Math.PI*2*n/24,dist=65+Math.random()*105;
+   const p=document.createElement('i');p.className='spark';p.style.cssText=`left:${cx}px;top:${cy}px;--color:${d.color};--dx:${Math.cos(a)*dist}px;--dy:${Math.sin(a)*dist}px`;effects.append(p);later(()=>p.remove(),900);
+  }
+ }
+ function drop(index){
+  if(busy||placed.has(index)||!departments[index])return;
+  cancelReset();readSpeed();busy=true;update();const d=departments[index],p=d.piece;
+  if(placed.size===departments.length-1)fadeBackgroundForLastPiece(motionMs(1410));
+  // Start top edge at stage y=-200, beyond the visible screen. Two CSS
+  // transitions: acceleration on the fall, then spring overshoot on landing.
+  p.style.transition='none';p.style.transform=`translateY(${-200-d.y}px)`;p.classList.add('falling');
+  void p.offsetWidth;
+  p.style.transition=`transform ${motionMs(900)}ms cubic-bezier(.5,0,.92,.62)`;p.style.transform='translateY(0)';
+  later(()=>{
+   burst(d);p.style.transition='none';p.style.transform='translateY(-26px) scale(1.02,.97)';void p.offsetWidth;
+   p.style.transition=`transform ${motionMs(460)}ms cubic-bezier(.2,1.8,.38,1)`;p.style.transform='translateY(0) scale(1)';
+  },motionMs(900));
+  later(()=>{
+   p.classList.remove('falling');p.classList.add('placed');p.setAttribute('aria-hidden','false');placed.add(index);busy=false;
+   if(placed.size===departments.length)celebrate();update();
+  },motionMs(1410));
+ }
+ function christmasSparkle(){
+  // A single bounded snowfall, using only compositor-friendly CSS animation.
+  for(let i=0;i<24;i++){
+   const flake=document.createElement('span');
+   flake.className='christmas-flake';flake.textContent=i%4===0?'✦':'❄';
+   flake.setAttribute('aria-hidden','true');
+   const duration=7+(i%5)*.55,delay=(i%8)*.25;
+   flake.style.cssText=`left:${(i*67+23)%1600}px;--size:${12+i%4*3}px;--duration:${duration}s;--delay:${delay}s;--drift:${(i%3-1)*70}px`;
+   effects.append(flake);later(()=>flake.remove(),(duration+delay)*1000+100);
+  }
+ }
+ function celebrate(){
+  complete=true;
+  // Preserve the original cue time: start as soon as the last piece is placed.
+  backgroundMusic.volume=0;
+  stopBackground(true);
+  soundCues.piece.audio.pause();
+  playSound('ending');
+  readSpeed();endingMode=$('ending-mode').value;phase='glow';cross.classList.add('complete');stage.classList.add('lit');$('message').classList.add('show');
+  // Bounded DOM count; confetti cleans itself up, glow continues until reset.
+  for(let i=0;i<28;i++){
+   const p=document.createElement('span');p.className='confetti';p.textContent=i%2?'♥':'★';
+   const duration=4.8+Math.random()*3,delay=Math.random()*3;
+   p.style.cssText=`left:${Math.random()*1600}px;--color:${departments[i%departments.length].color};--size:${18+Math.random()*20}px;--duration:${duration}s;--delay:${delay}s;--drift:${Math.random()*260-130}px;--spin:${Math.random()*600-300}deg`;
+   effects.append(p);later(()=>p.remove(),(duration+delay)*1000+100);
+  }
+  later(beginMosaic,MOSAIC_CONFIG.glowHoldMs);
+ }
+ function beginMosaic(){
+  if(!complete||phase!=='glow')return;
+  phase='scatter';update();effects.replaceChildren();
+  const box=$('viewport').getBoundingClientRect();
+  // Read geometry once before creating tiles; no layout reads inside animation.
+  const origins=departments.map(d=>d.piece.getBoundingClientRect());
+  const cfg=MOSAIC_CONFIG,is3d=endingMode==='cross3d',g=tileLayout(box),cw=g.cw,ch=g.ch;
+  const occupied=(col,row)=>col>=0&&col<16&&row>=0&&row<24&&((col>=6&&col<=9)||(row>=6&&row<=9));
+  const targets=[];
+  if(is3d){for(let row=23;row>=0;row--)for(let col=0;col<16;col++)if(occupied(col,row))targets.push({row,col});}
+  else{for(let row=0;row<cfg.rows;row++)for(let col=0;col<cfg.columns;col++)targets.push({row,col});}
+  const sources = createMosaicSources(origins, box, targets.length);
+  if (!is3d) {
+   // Keep neighbours close in flight. Each target row receives a horizontal
+   // strip of source fragments, ordered from left to right inside that strip.
+   sources.sort((a, b) => a.centerY - b.centerY || a.centerX - b.centerX);
+   for (let start = 0; start < sources.length; start += cfg.columns) {
+    const strip = sources.slice(start, start + cfg.columns);
+    strip.sort((a, b) => a.centerX - b.centerX || a.centerY - b.centerY);
+    sources.splice(start, strip.length, ...strip);
+   }
+  }
+  const fragment=document.createDocumentFragment();
+  const cells=[];
+  for(let i=0;i<targets.length;i++){
+   const {row,col}=targets[i];
+   const source = sources[i];
+   const dep = source.department;
+   const x = g.ox + col * cw;
+   const y = g.oy + row * ch;
+   const sx = is3d ? source.left - x : source.centerX - (x + cw / 2);
+   const sy = is3d ? source.top - y : source.centerY - (y + ch / 2);
+   const scaleX = source.width / cw;
+   const scaleY = source.height / ch;
+   const tile=document.createElement('div');tile.className='mosaic-tile';tile.dataset.col=col;tile.dataset.row=row;
+   tile.style.cssText=`left:${x}px;top:${y}px;width:${cw}px;height:${ch}px;will-change:transform,opacity`;
+   const path=smallPuzzlePath(col,row,cfg.columns,cfg.rows,is3d?occupied:null);
+   const svg=document.createElementNS(SVG_NS,'svg');svg.setAttribute('viewBox','-20 -20 140 140');svg.setAttribute('preserveAspectRatio','none');
+   const face=document.createElementNS(SVG_NS,'path');face.setAttribute('d',path);face.setAttribute('fill',departments[dep].color);face.setAttribute('class','tile-face');svg.append(face);
+   const icon = document.createElementNS(SVG_NS, 'path');
+   icon.setAttribute('class', 'person');
+   icon.setAttribute('d', 'M50 30a10 10 0 1 0 0 20a10 10 0 1 0 0-20 M30 74c0-24 40-24 40 0Z');
+   svg.append(icon);
+
+   const configuredPhoto = cfg.photos[i % Math.max(1, cfg.photos.length)];
+   const photoNumber = String(i % Math.max(1, cfg.photoCount) + 1).padStart(3, '0');
+   const photoNames = configuredPhoto
+    ? [configuredPhoto]
+    : ['jpg', 'jpeg', 'png', 'webp'].map(extension => photoNumber + '.' + extension);
+   const photoFolder = cfg.photoFolder.replace(/\/$/, '');
+   const defs = document.createElementNS(SVG_NS, 'defs');
+   const clip = document.createElementNS(SVG_NS, 'clipPath');
+   clip.id = 'face-clip-' + i;
+   clip.append(face.cloneNode());
+   defs.append(clip);
+   svg.append(defs);
+
+   const image = document.createElementNS(SVG_NS, 'image');
+   // Keep the entire portrait inside the safe area between puzzle sockets.
+   const photoInset = Math.min(35, Math.max(18, cfg.photoInset));
+   image.setAttribute('x', String(photoInset));
+   image.setAttribute('y', String(photoInset));
+   image.setAttribute('width', String(100 - photoInset * 2));
+   image.setAttribute('height', String(100 - photoInset * 2));
+   image.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+   image.setAttribute('clip-path', 'url(#face-clip-' + i + ')');
+   let photoAttempt = 0;
+   image.addEventListener('load', () => icon.remove(), {once:true});
+   image.addEventListener('error', () => {
+    photoAttempt++;
+    if (photoAttempt < photoNames.length) {
+     image.setAttribute('href', photoFolder + '/' + photoNames[photoAttempt]);
+    } else {
+     image.remove();
+    }
+   });
+   image.setAttribute('href', photoFolder + '/' + photoNames[0]);
+   svg.append(image);
+   tile.append(svg);fragment.append(tile);
+   const start=`translate(${sx}px,${sy}px) scale(${scaleX},${scaleY})`;
+   tile.style.transform=start;
+   cells.push({tile,start,x,y,sx,sy,i,row,col,scaleX,scaleY});
+  }
+  mosaic.replaceChildren(fragment);mosaic.classList.add('active');mosaic.classList.toggle('depth',is3d);mosaic.setAttribute('aria-label',is3d?'Salib dari 144 puzzle jemaat':'Puzzle jemaat 144 keping');stage.classList.add('fragmented');
+  if(is3d){animateCross3d(cells,box);return;}
+  for (const cell of cells) {
+   const edgeDistance = Math.max(
+    Math.abs(cell.col - (cfg.columns - 1) / 2) / ((cfg.columns - 1) / 2),
+    Math.abs(cell.row - (cfg.rows - 1) / 2) / ((cfg.rows - 1) / 2)
+   );
+   // Outer lanes leave first, giving the middle fragments room to expand.
+   const delay = (1 - edgeDistance) * cfg.staggerMs;
+   cell.tile.style.transformOrigin = '50% 50%';
+   const frames = mosaicFlightFrames(cell, cw, ch, cfg.columns);
+   cell.tile.style.transform = frames[0].transform;
+   const animation = cell.tile.animate(frames, {
+    duration: motionMs(cfg.travelMs),
+    delay: motionMs(delay),
+    easing: 'linear',
+    fill: 'both'
+   });
+   mosaicAnimations.add(animation);
+   animation.onfinish = () => {
+    cell.tile.style.transform = 'none';
+    cell.tile.style.willChange = 'auto';
+    animation.cancel();
+    mosaicAnimations.delete(animation);
+   };
+  }
+  later(()=>{
+   phase='mosaic';
+   if(endingMode==='overlay'){
+    later(beginReflection,cfg.overlayHoldMs);
+   }else{
+    $('mosaic-caption').classList.add('show');
+   }
+   update();
+  },motionMs(cfg.travelMs+cfg.staggerMs)+80);
+ }
+ // Reading time stays fixed across effect speeds. All timers share Reset cleanup.
+ function clearReflection(){
+  reflection.classList.remove('active','fading');
+  reflection.setAttribute('aria-hidden','true');
+  reflectionLines.forEach(line=>line.classList.remove('revealed'));
+ }
+ function beginReflection(){
+  if(!complete||phase!=='mosaic')return;
+  clearReflection();
+  phase='reflection';
+  // Establish the final blurred background before any text starts fading.
+  // Keep this class through the final cross, preventing a clear-photo flash.
+  mosaic.classList.add('softened');
+  reflection.style.setProperty('--reflection-fade',MOSAIC_CONFIG.reflectionFadeMs+'ms');
+  reflection.style.setProperty('--line-reveal',MOSAIC_CONFIG.reflectionLineFadeMs+'ms');
+  reflection.setAttribute('aria-hidden','false');
+  reflection.classList.add('active');
+  // Reveal lines cumulatively, leaving time to read the complete message.
+  const revealTimes=MOSAIC_CONFIG.reflectionRevealMs;
+  reflectionLines[0].classList.add('revealed');
+  reflectionLines.slice(1).forEach((line,index)=>{
+   later(()=>{if(phase==='reflection')line.classList.add('revealed');},
+    revealTimes[index+1]);
+  });
+  later(()=>{
+   if(phase!=='reflection')return;
+   reflection.classList.add('fading');
+   // A fallback only: normal handoff waits for the actual CSS animation end.
+   later(showFinalCross,MOSAIC_CONFIG.reflectionFadeMs+150);
+  },MOSAIC_CONFIG.reflectionMs);
+  update();
+ }
+ reflection.addEventListener('animationend',event=>{
+  if(event.target===reflection&&event.animationName==='reflection-fade-out'
+   &&phase==='reflection'&&reflection.classList.contains('fading'))showFinalCross();
+ });
+ function showFinalCross(){
+  if(!complete||phase!=='reflection')return;
+  clearReflection();
+  phase='overlay';
+  mosaic.classList.add('softened');
+  stage.classList.add('finale');
+  christmasSparkle();
+  cross.hidden=true;
+  cross.setAttribute('aria-hidden','true');
+  $('unified-cross').setAttribute('aria-hidden','false');
+  update();
+ }
+ function createMosaicSources(origins, box, count) {
+  const sources = [];
+  const columns = 3;
+  for (let index = 0; index < count; index++) {
+   const department = index % departments.length;
+   const fragmentIndex = Math.floor(index / departments.length);
+   const fragmentCount = Math.ceil((count - department) / departments.length);
+   const rows = Math.ceil(fragmentCount / columns);
+   const origin = origins[department];
+   const width = origin.width / columns;
+   const height = origin.height / rows;
+   const left = origin.left - box.left + (fragmentIndex % columns) * width;
+   const top = origin.top - box.top + Math.floor(fragmentIndex / columns) * height;
+   sources.push({department, left, top, width, height,
+    centerX: left + width / 2, centerY: top + height / 2});
+  }
+  return sources;
+ }
+ function mosaicFlightFrames(cell, cellWidth, cellHeight, columns) {
+  const frames = [];
+  const startScale = Math.max(.1, Math.min(cell.scaleX, cell.scaleY));
+  const lane = (cell.col - (columns - 1) / 2) / ((columns - 1) / 2);
+  // Build keyframes once. The browser plays transform animations itself.
+  // Smoothstep gives zero speed at departure and at the final connection.
+  for (let step = 0; step <= 40; step++) {
+   const time = step / 40;
+   const progress = time * time * (3 - 2 * time);
+   const arch = Math.sin(Math.PI * progress) ** 2;
+   const x = cell.sx * (1 - progress) + lane * cellWidth * .55 * arch;
+   const y = cell.sy * (1 - progress) - cellHeight * .22 * arch;
+   const growthTime = Math.max(0, (progress - .6) / .4);
+   const growth = growthTime * growthTime * (3 - 2 * growthTime);
+   const scale = startScale + (1 - startScale) * growth;
+   const rotation = lane * 4 * arch;
+   frames.push({
+    offset: time,
+    transform: `translate3d(${x}px,${y}px,0) rotate(${rotation}deg) scale(${scale})`
+   });
+  }
+  return frames;
+ }
+ function animateCross3d(cells,box){
+  const cfg=MOSAIC_CONFIG;
+  function play(cell,frames,options){
+   cell.tile.style.willChange='transform,opacity';
+   const anim=cell.tile.animate(frames,{...options,fill:'both'});mosaicAnimations.add(anim);
+   anim.onfinish=()=>{const last=frames[frames.length-1];cell.tile.style.transform=last.transform;cell.tile.style.opacity=last.opacity;cell.tile.style.willChange='auto';anim.cancel();mosaicAnimations.delete(anim);};
+  }
+  // Phase A: all pieces leave the screen laterally, not just a short drift.
+  for(const cell of cells){
+   const side=cell.i%2?-1:1;
+   const out=`translate3d(${side*(box.width+300)}px,${cell.sy+(cell.i%13-6)*35}px,180px) rotateX(${cell.i%2?65:-65}deg) rotateY(${side*115}deg) rotateZ(${side*95}deg) scale(.65)`;
+   play(cell,[{transform:cell.start,opacity:1},{transform:out,opacity:0}],{duration:motionMs(cfg.outMs),easing:'cubic-bezier(.45,0,.85,.5)'});
+  }
+  // Phase B starts only after every fragment is invisible and a quiet pause.
+  later(()=>{
+   for(const cell of cells){
+    const side=cell.i%2?-1:1;
+    const entry=`translate3d(${side*(box.width*.7+200)}px,${(cell.i%11-5)*box.height*.12}px,-600px) rotateX(${cell.i%2?55:-55}deg) rotateY(${side*105}deg) rotateZ(${side*45}deg) scale(.5)`;
+    cell.tile.style.transform=entry;cell.tile.style.opacity='0';
+    play(cell,[{transform:entry,opacity:0,offset:0},{transform:entry,opacity:1,offset:.03},{transform:'translate3d(0,0,25px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.06)',opacity:1,offset:.84},{transform:'none',opacity:1,offset:1}],{duration:motionMs(cfg.flyMs),delay:motionMs(cell.i*cfg.flyStepMs),easing:'cubic-bezier(.18,.65,.22,1)'});
+   }
+  },motionMs(cfg.outMs)+cfg.gapMs);
+  later(()=>{phase='mosaic';mosaic.classList.add('settled');$('mosaic-caption').classList.add('show');update();},cfg.gapMs+motionMs(cfg.outMs+cfg.flyMs+(cells.length-1)*cfg.flyStepMs)+80);
+ }
+ function smallPuzzlePath(col,row,cols,rows,occupied=null){
+  // Every interior edge has the opposite socket on its neighbour.
+  const has=occupied||((c,r)=>c>=0&&c<cols&&r>=0&&r<rows);
+  const edges=[{x:0,y:0,dx:1,dy:0,s:has(col,row-1)?1:0},{x:100,y:0,dx:0,dy:1,s:has(col+1,row)?1:0},{x:100,y:100,dx:-1,dy:0,s:has(col,row+1)?-1:0},{x:0,y:100,dx:0,dy:-1,s:has(col-1,row)?-1:0}];
+  let path='M0,0';
+  for(const e of edges){
+   const pt=(t,n=0)=>`${e.x+e.dx*t+e.dy*n},${e.y+e.dy*t-e.dx*n}`;
+   if(e.s)path+=` L${pt(40)} C${pt(46)} ${pt(43,4*e.s)} ${pt(41,8*e.s)} C${pt(32,23*e.s)} ${pt(68,23*e.s)} ${pt(59,8*e.s)} C${pt(57,4*e.s)} ${pt(54)} ${pt(60)}`;
+   path+=` L${pt(100)}`;
+  }
+  return path+' Z';
+ }
+ function testEnding(){
+  if(busy)return;
+  reset();departments.forEach((d,i)=>{placed.add(i);d.piece.classList.add('placed');d.piece.setAttribute('aria-hidden','false');});celebrate();update();
+ }
+ function cancelReset(){resetDeadline=0;clearTimeout(resetTimer);$('reset').textContent='R · RESET';$('reset').classList.remove('confirm');}
+ function reset(){
+  stopSounds();
+  timers.forEach(clearTimeout);timers.clear();clearReflection();cancelReset();clearTimeout(toastTimer);$('toast').style.display='none';
+  mosaicAnimations.forEach(a=>a.cancel());mosaicAnimations.clear();mosaic.replaceChildren();mosaic.classList.remove('active','depth','settled','softened');$('mosaic-caption').classList.remove('show');stage.classList.remove('fragmented','finale');phase='cross';
+  cross.hidden=false;
+  cross.removeAttribute('aria-hidden');$('unified-cross').setAttribute('aria-hidden','true');
+  placed.clear();busy=false;complete=false;cross.classList.remove('complete');stage.classList.remove('lit');$('message').classList.remove('show');effects.replaceChildren();
+  departments.forEach(d=>{d.piece.style.transition='none';d.piece.classList.remove('falling','placed');d.piece.style.transform='';d.piece.setAttribute('aria-hidden','true');});update();
+  stopBackground(true);backgroundRequested=true;startBackground();
+ }
+ function requestReset(){
+  if(resetDeadline>Date.now()){reset();return;}
+  resetDeadline=Date.now()+3000;$('reset').textContent='KONFIRMASI RESET';$('reset').classList.add('confirm');notice('Tekan R lagi dalam 3 detik untuk mengosongkan salib.');resetTimer=setTimeout(cancelReset,3000);
+ }
+ function notice(message){clearTimeout(toastTimer);$('toast').textContent=message;$('toast').style.display='block';toastTimer=setTimeout(()=>$('toast').style.display='none',3200);}
+ function next(){const index=departments.findIndex((_,i)=>!placed.has(i));if(index>=0)drop(index);}
+ function togglePanel(){document.body.classList.toggle('controls-hidden');if(document.body.classList.contains('controls-hidden')&&document.activeElement instanceof HTMLElement)document.activeElement.blur();}
+ async function fullscreen(){
+  try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else notice('Gunakan tombol fullscreen browser (F11).');}
+  catch{notice('Fullscreen belum diizinkan. Gunakan F11 pada browser.');}
+ }
+ $('toggle-music').addEventListener('click', () => {
+  if (complete || !soundEnabled) return;
+  if (!backgroundMusic.paused || backgroundPending) {
+   backgroundRequested=false;stopBackground();
+  } else {backgroundRequested=true;startBackground();}
+ });
+ document.addEventListener('pointerdown',resumeBackgroundFromGesture,{capture:true});
+ document.addEventListener('keydown',resumeBackgroundFromGesture,{capture:true});
+ $('open-sound').addEventListener('click', () => {
+  $('sound-settings').showModal();
+ });
+ $('close-sound').addEventListener('click', () => $('sound-settings').close());
+ $('sound-settings').addEventListener('close', stopSounds);
+ $('sound-enabled').addEventListener('change', () => {
+  soundEnabled = $('sound-enabled').checked;
+  if (!soundEnabled) {stopSounds();stopBackground();}
+  else {startBackground();updateMusicControl();}
+ });
+ $('sound-volume').addEventListener('input', () => {
+  soundVolume = Number($('sound-volume').value) / 100;
+  $('sound-volume-value').textContent = Math.round(soundVolume * 100) + '%';
+  for (const cue of Object.values(soundCues)) cue.audio.volume = soundVolume * cue.gain;
+  backgroundMusic.volume = soundVolume * .55 * backgroundFadeLevel;
+ });
+ for (const button of document.querySelectorAll('[data-sound]')) {
+  button.addEventListener('click', () => {
+   stopSounds();
+   playSound(button.dataset.sound);
+  });
+ }
+ $('ending-mode').addEventListener('change',()=>{endingMode=$('ending-mode').value;$('ending-mode').blur();});
+ $('effect-speed').addEventListener('change',()=>{readSpeed();$('effect-speed').blur();});
+ $('test-ending').addEventListener('click',testEnding);
+ $('next').addEventListener('click',next);$('hide').addEventListener('click',togglePanel);$('fullscreen').addEventListener('click',fullscreen);$('reset').addEventListener('click',requestReset);
+ document.addEventListener('keydown',event=>{
+  if ($('sound-settings').open) return;
+  if(event.altKey||event.ctrlKey||event.metaKey||event.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName))return;
+  const key=event.key.toLowerCase();
+  if(![' ','h','r','f','t','escape'].includes(key)&&!departmentKeys.includes(key))return;
+  if(key.length>1&&key!=='escape')return;
+  event.preventDefault();if(event.repeat)return;
+  if(key===' ')next();else if(key==='h')togglePanel();else if(key==='f')fullscreen();else if(key==='t')testEnding();else if(key==='r')requestReset();else if(key==='escape'){cancelReset();$('toast').style.display='none';}else if(departmentKeys.includes(key))drop(departmentKeys.indexOf(key));
+ });
+ update();
+ updateMusicControl();
+ startBackground();
+})();
+</script>
+</body>
+</html>
